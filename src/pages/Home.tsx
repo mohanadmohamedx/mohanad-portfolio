@@ -15,11 +15,12 @@ export default function Home() {
   const { hash } = useLocation();
   useSeo({ title: t(seo.title), description: t(seo.description), image: seo.ogImage, path: '/' }, person.siteUrl);
 
-  // Arriving from a case study via "/#work" etc.: scroll to that section.
+  // Arriving from another page via "/#work" etc.: jump to that section once the page is mounted.
+  // (Anchor clicks within the home page are scrolled by the browser itself.)
   useEffect(() => {
-    if (!hash) return;
-    requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView());
-  }, [hash]);
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only on arrival
+  }, []);
 
   return (
     <>

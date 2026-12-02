@@ -2,7 +2,7 @@ import { languages, skills, ui } from '../data/content';
 import { useLang } from '../i18n/LangContext';
 import { Section } from './Section';
 
-/** Grouped chips, never percentage bars. */
+/** Grouped tool tiles (a 2-letter tile stands in for each logo). Never percentage bars. */
 export function Skills() {
   const { t } = useLang();
   const groups = [
@@ -10,15 +10,21 @@ export function Skills() {
     { title: ui.development, items: skills.development },
   ];
   return (
-    <Section id="skills" title={t(ui.skillsTitle)}>
+    <Section id="skills" index="04" title={t(ui.skillsTitle)}>
       <div className="grid gap-10 md:grid-cols-2">
         {groups.map((g) => (
           <div key={g.title.en}>
             <h3 className="mb-4 text-xl font-bold">{t(g.title)}</h3>
-            <ul className="flex flex-wrap gap-2">
+            <ul className="grid grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))] gap-3">
               {g.items.map((s) => (
-                <li key={s} className="rounded-full border border-line bg-surface px-4 py-2 font-medium">
-                  {s}
+                <li key={s.name} className="flex items-center gap-3 rounded-xl border border-line bg-surface p-3">
+                  <span
+                    aria-hidden="true"
+                    className="grid size-10 shrink-0 place-items-center rounded-lg bg-fg font-display text-sm font-bold text-bg"
+                  >
+                    {s.short}
+                  </span>
+                  <span className="font-medium">{s.name}</span>
                 </li>
               ))}
             </ul>

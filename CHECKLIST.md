@@ -2,7 +2,7 @@
 
 ## Personal
 - [ ] Professional portrait → `public/images/portrait.webp` (4:5), update `person.portrait`
-- [ ] Final domain → `person.siteUrl` (+ `index.html` canonical / og / JSON-LD)
+- [ ] Final domain → `person.siteUrl` (index.html tags, sitemap and share image update from it on build)
 - [ ] Arabic name spelling check; English level for `languages`
 - [ ] Where you'd work (Cairo / Gulf / anywhere) → `person.openTo`
 
@@ -14,11 +14,11 @@
 
 ## Experience
 - [ ] What you actually designed at AH Mobile Store (logo, colours, signage, social posts, price tags…)
-- [ ] Real skills lists (Design / Development) and tools per project
+- [ ] Real skills lists (Design / Development), each with its 2-letter `short` tile, and tools per project
 
 ## Projects (strongest first)
 For each: cover + 2–6 final images (WebP), role, tools, timeline, Problem → Process → Result → Learned in your own honest words (no invented numbers or testimonials).
-- [ ] 1. AH Mobile Store brand identity (flagship) — process sketches too
+- [ ] 1. AH Mobile Store brand identity (flagship) — sketches/iterations go in `processImages`
 - [ ] 2. Social media campaign (or replace with your real second project)
 - [ ] 3. Web project — live URL + GitHub URL
 - [ ] 4. Full-stack app — live/code links, or keep "In progress"

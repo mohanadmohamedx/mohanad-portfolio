@@ -1,6 +1,10 @@
 import { useEffect, useRef } from 'react';
 
-/** Fade/slide an element in when it scrolls into view. CSS disables it for reduced motion. */
+/**
+ * Fade/slide an element in when it scrolls into view. CSS disables it for reduced motion.
+ * Fires as soon as any part is 10% inside the viewport, so even very tall sections
+ * (a long project list on a phone) always reveal.
+ */
 export function useReveal<T extends HTMLElement>() {
   const ref = useRef<T>(null);
   useEffect(() => {
@@ -17,7 +21,7 @@ export function useReveal<T extends HTMLElement>() {
           io.disconnect();
         }
       },
-      { threshold: 0.12 },
+      { threshold: 0, rootMargin: '0px 0px -10% 0px' },
     );
     io.observe(el);
     return () => io.disconnect();

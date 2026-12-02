@@ -43,6 +43,8 @@ export interface Project {
   summary: { role: L; tools: string[]; timeline: L; outcome: L };
   problem: L;
   process: L[]; // each entry is one short paragraph / step
+  /** Optional sketches / iterations shown under the process steps. */
+  processImages?: ImageRef[];
   /** Large final images. */
   gallery: ImageRef[];
   result: L;
@@ -121,9 +123,10 @@ export const about = {
       ar: 'قبل ذلك درست تطبيقات الحاسب في جامعة عثمانية بالهند، ثم أكملت بوتكامب تطوير الويب المتكامل. التصميم والبرمجة عندي نصفان لحرفة واحدة.',
     },
   ] as L[],
+  /** Shown under the label "Looking for". */
   lookingFor: {
-    en: 'Looking for: a junior role on a brand, design or front-end team where I can design and ship.',
-    ar: 'أبحث عن: وظيفة مبتدئة في فريق علامة تجارية أو تصميم أو واجهات أمامية، أصمّم فيها وأُنجز.',
+    en: 'A junior role on a brand, design or front-end team where I can design and ship.',
+    ar: 'وظيفة مبتدئة في فريق علامة تجارية أو تصميم أو واجهات أمامية، أصمّم فيها وأُنجز.',
   } as L,
 };
 
@@ -167,11 +170,32 @@ export const timeline: TimelineItem[] = [
 ];
 
 // ─────────────────────────────  SKILLS  ─────────────────────────────
-// Names are product names, so they are not translated. Edit freely.
+// Product names are not translated. `short` is the 2-letter tile shown as the icon.
 
-export const skills = {
-  design: ['Photoshop', 'Illustrator', 'Figma', 'Canva', 'InDesign'], // [placeholder] edit to match
-  development: ['HTML', 'CSS', 'JavaScript', 'React', 'Node.js', 'Express', 'Supabase', 'Git'], // [placeholder]
+export interface Skill {
+  name: string;
+  short: string;
+}
+
+export const skills: { design: Skill[]; development: Skill[] } = {
+  // [placeholder] edit both lists to match what you really use
+  design: [
+    { name: 'Photoshop', short: 'Ps' },
+    { name: 'Illustrator', short: 'Ai' },
+    { name: 'Figma', short: 'Fg' },
+    { name: 'Canva', short: 'Cv' },
+    { name: 'InDesign', short: 'Id' },
+  ],
+  development: [
+    { name: 'HTML', short: 'Ht' },
+    { name: 'CSS', short: 'Cs' },
+    { name: 'JavaScript', short: 'Js' },
+    { name: 'React', short: 'Re' },
+    { name: 'Node.js', short: 'No' },
+    { name: 'Express', short: 'Ex' },
+    { name: 'Supabase', short: 'Sb' },
+    { name: 'Git', short: 'Gt' },
+  ],
 };
 
 export const languages: { name: L; level: L }[] = [
@@ -210,6 +234,9 @@ export const projects: Project[] = [
       { en: '[placeholder] Research — I looked at nearby shops and wrote down what customers asked for most.', ar: '[نموذجي] البحث — راقبت المتاجر المجاورة ودوّنت ما يطلبه العملاء أكثر.' },
       { en: '[placeholder] Sketches — pencil logo ideas first, then the three strongest in vector.', ar: '[نموذجي] الرسومات — أفكار الشعار بالقلم أولاً، ثم أقوى ثلاثة بالفيكتور.' },
       { en: '[placeholder] Decisions — one bold colour, one typeface, and strict spacing rules so anyone can reuse it.', ar: '[نموذجي] القرارات — لون جريء واحد وخط واحد وقواعد مسافات صارمة ليسهل على أي أحد استخدامها.' },
+    ],
+    processImages: [
+      ph('process-ah-1', 1600, 1000, { en: 'Logo sketches and iterations [placeholder]', ar: 'رسومات الشعار ومراحل تطويره [نموذجي]' }),
     ],
     gallery: [
       ph('gallery-ah-1', 1600, 1000, { en: 'Logo and colour palette [placeholder]', ar: 'الشعار ولوحة الألوان [نموذجي]' }),
@@ -310,21 +337,35 @@ export const ui = {
   },
   skip: { en: 'Skip to content', ar: 'تخطَّ إلى المحتوى' },
   menu: { en: 'Menu', ar: 'القائمة' },
+  mainNav: { en: 'Main', ar: 'التنقل الرئيسي' },
+  home: { en: 'home', ar: 'الصفحة الرئيسية' },
   theme: { en: 'Toggle dark mode', ar: 'تبديل الوضع الداكن' },
   langSwitch: { en: 'العربية', ar: 'English' }, // label shows the OTHER language
   viewWork: { en: 'View work', ar: 'شاهد الأعمال' },
   downloadCv: { en: 'Download CV', ar: 'تحميل السيرة الذاتية' },
+  contactMe: { en: 'Contact me', ar: 'تواصل معي' }, // hero's second button while no CV is set
   workTitle: { en: 'Selected work', ar: 'أعمال مختارة' },
-  filters: { all: { en: 'All', ar: 'الكل' }, Branding: { en: 'Branding', ar: 'هوية' }, Social: { en: 'Social', ar: 'تواصل' }, Web: { en: 'Web', ar: 'ويب' }, Print: { en: 'Print', ar: 'طباعة' } },
+  filters: { all: { en: 'All', ar: 'الكل' }, Branding: { en: 'Branding', ar: 'هوية' }, Social: { en: 'Social', ar: 'سوشيال ميديا' }, Web: { en: 'Web', ar: 'ويب' }, Print: { en: 'Print', ar: 'طباعة' } },
+  filterLabel: { en: 'Filter projects by category', ar: 'تصفية المشاريع حسب الفئة' },
+  shown: { en: 'Projects shown: {n}', ar: 'عدد المشاريع المعروضة: {n}' },
   inProgress: { en: 'In progress', ar: 'قيد التنفيذ' },
   aboutTitle: { en: 'About', ar: 'نبذة عني' },
+  lookingFor: { en: 'Looking for', ar: 'أبحث عن' },
+  kinds: {
+    work: { en: 'Work', ar: 'عمل' },
+    training: { en: 'Course', ar: 'دورة' },
+    edu: { en: 'Education', ar: 'تعليم' },
+  },
   experienceTitle: { en: 'Experience & education', ar: 'الخبرة والتعليم' },
   skillsTitle: { en: 'Skills & tools', ar: 'المهارات والأدوات' },
   design: { en: 'Design', ar: 'التصميم' },
   development: { en: 'Development', ar: 'التطوير' },
   languagesTitle: { en: 'Languages', ar: 'اللغات' },
   contactTitle: { en: "Let's work together", ar: 'لنعمل معاً' },
-  contactLine: { en: 'Have a brand, a poster or a website in mind? Say hello — I reply within a couple of days.', ar: 'لديك علامة أو بوستر أو موقع في بالك؟ راسلني — أردّ خلال يومين.' },
+  contactLine: { en: 'Have a brand, a poster or a website in mind? Let’s talk.', ar: 'لديك علامة تجارية أو بوستر أو موقع في بالك؟ لنتحدث.' },
+  // Shown instead of the form while neither `formEndpoint` nor `links.email` is set:
+  noFormLine: { en: 'The quickest way to reach me right now is LinkedIn.', ar: 'أسرع طريقة للتواصل معي حالياً هي لينكدإن.' },
+  messageLinkedIn: { en: 'Message me on LinkedIn', ar: 'راسلني على لينكدإن' },
   copyEmail: { en: 'Copy email', ar: 'انسخ البريد' },
   copied: { en: 'Copied!', ar: 'تم النسخ!' },
   sendEmail: { en: 'Send email', ar: 'أرسل بريداً' },
@@ -342,7 +383,7 @@ export const ui = {
     role: { en: 'Role', ar: 'الدور' },
     tools: { en: 'Tools', ar: 'الأدوات' },
     timeline: { en: 'Timeline', ar: 'المدة' },
-    outcome: { en: 'Outcome', ar: 'النتيجة' },
+    outcome: { en: 'Outcome', ar: 'الأثر' },
     problem: { en: 'The problem', ar: 'المشكلة' },
     process: { en: 'Process', ar: 'العملية' },
     final: { en: 'Final work', ar: 'العمل النهائي' },

@@ -1,13 +1,18 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/bricolage-grotesque';
-@import '@fontsource/ibm-plex-sans/400.css';
-@import '@fontsource/ibm-plex-sans/500.css';
-@import '@fontsource/ibm-plex-sans/600.css';
-@import '@fontsource/ibm-plex-sans-arabic/400.css';
-@import '@fontsource/ibm-plex-sans-arabic/500.css';
-@import '@fontsource/ibm-plex-sans-arabic/600.css';
-@import '@fontsource/cairo/arabic-700.css';
+
+/* Fonts: self-hosted, only the scripts each face is used for. */
+@import '@fontsource-variable/bricolage-grotesque'; /* display, Latin */
+@import '@fontsource/ibm-plex-sans/latin-400.css'; /* body, Latin */
+@import '@fontsource/ibm-plex-sans/latin-500.css';
+@import '@fontsource/ibm-plex-sans/latin-600.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-400.css'; /* body, Arabic */
+@import '@fontsource/ibm-plex-sans-arabic/arabic-500.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
+@import '@fontsource/cairo/arabic-700.css'; /* display, Arabic */
 @import '@fontsource/cairo/arabic-800.css';
+
+/* `ar:` variant for Arabic-only tweaks, e.g. `ar:leading-[1.4]` */
+@custom-variant ar (&:lang(ar));
 
 /* ── Design tokens: colours switch with [data-theme]; Tailwind reads them ── */
 :root {
@@ -26,7 +31,7 @@
   --fg: #f4f1ea;
   --muted: #a8a196; /* 7.4:1 on bg */
   --line: #2e2b26;
-  --accent: #ff6b4a; /* 7.2:1 on bg */
+  --accent: #ff6b4a; /* 6.8:1 on bg */
   --on-accent: #14120f;
   color-scheme: dark;
 }
@@ -39,41 +44,119 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);
+}
+
+/* Not `inline`: utilities read var(--font-*), so the Arabic override below reaches them too. */
+@theme {
   --font-display: 'Bricolage Grotesque Variable', 'Cairo', system-ui, sans-serif;
   --font-sans: 'IBM Plex Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif;
 }
 
-/* Arabic: swap fonts and relax line height */
-[lang='ar'] {
-  --font-display: 'Cairo', 'Bricolage Grotesque Variable', sans-serif;
-  --font-sans: 'IBM Plex Sans Arabic', 'IBM Plex Sans', system-ui, sans-serif;
+/* Element defaults live in the base layer so utility classes can always override them. */
+@layer base {
+  :lang(ar) {
+    --font-display: 'Cairo', 'Bricolage Grotesque Variable', system-ui, sans-serif;
+    --font-sans: 'IBM Plex Sans Arabic', 'IBM Plex Sans', system-ui, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  body:lang(ar) {
+    line-height: 1.85;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  /* Arabic is cursive: letter-spacing breaks the joins between letters. */
+  h1:lang(ar),
+  h2:lang(ar),
+  h3:lang(ar) {
+    letter-spacing: 0;
+  }
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Visible keyboard focus. No border-radius here: the outline follows each element's own shape. */
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
 }
-[lang='ar'] body { line-height: 1.85; }
-
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-body {
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-}
-h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0.02em; }
-[lang='ar'] h1, [lang='ar'] h2, [lang='ar'] h3 { letter-spacing: 0; }
-
-/* Visible keyboard focus everywhere */
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-
-::selection { background: var(--accent); color: var(--on-accent); }
 
 /* ── Motion (all disabled for prefers-reduced-motion) ── */
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
-.reveal.in { opacity: 1; transform: none; }
-.page-enter { animation: pageIn .35s ease both; }
-@keyframes pageIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@layer components {
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s ease;
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: none;
+  }
+  .page-enter {
+    animation: pageIn 0.35s ease both;
+  }
+}
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
-  .page-enter { animation: none; }
-  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .page-enter {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Printing (e.g. "Save as PDF"): show everything, no sticky header. */
+@media print {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  header {
+    position: static !important;
+  }
 }

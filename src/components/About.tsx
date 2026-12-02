@@ -6,7 +6,7 @@ export function About() {
   const { t } = useLang();
   const { portrait } = person;
   return (
-    <Section id="about" title={t(ui.aboutTitle)}>
+    <Section id="about" index="02" title={t(ui.aboutTitle)}>
       <div className="grid items-start gap-10 md:grid-cols-5">
         <img
           src={portrait.src}
@@ -21,10 +21,13 @@ export function About() {
           {about.story.map((p, i) => (
             <p key={i}>{t(p)}</p>
           ))}
-          <p className="border-s-4 border-accent ps-4 font-semibold">{t(about.lookingFor)}</p>
-          <p className="text-muted">
-            {t(person.location)} · {t(person.openTo)}
-          </p>
+          <div className="border-t border-line pt-5">
+            <p className="text-sm font-semibold uppercase tracking-wide text-accent ar:tracking-normal">
+              {t(ui.lookingFor)}
+            </p>
+            <p className="mt-2 text-xl font-semibold">{t(about.lookingFor)}</p>
+            <p className="mt-2 text-muted">{t(person.openTo)}</p>
+          </div>
         </div>
       </div>
     </Section>
