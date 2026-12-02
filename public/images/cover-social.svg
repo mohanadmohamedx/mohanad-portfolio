@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200">
+  <rect width="1200" height="1200" fill="#f4f1ea"/>
+  <circle cx="864" cy="456" r="360" fill="#c8350f"/>
+  <rect x="96" y="696" width="432" height="312" rx="48" fill="#14120f" opacity=".9"/>
+  <path d="M600 1080q120 -420 264 -120t240 -60" stroke="#14120f" stroke-width="24" fill="none" stroke-linecap="round"/>
+  <text x="96" y="192" font-family="sans-serif" font-size="54" font-weight="700" fill="#14120f">Social campaign</text>
+  <text x="96" y="264" font-family="sans-serif" font-size="36" fill="#14120f" opacity=".7">placeholder · replace me</text>
+</svg>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mohanad Soleman — Graphic Designer &amp; Junior Web Developer</title>
+    <meta name="description" content="Portfolio of Mohanad Soleman, a graphic designer in Giza, Egypt who builds for the web: brand identities, visuals and websites." />
+    <meta name="theme-color" content="#faf8f5" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://mohanadsoleman.com/" />
+
+    <!-- Open Graph / Twitter (LinkedIn, WhatsApp previews) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mohanad Soleman" />
+    <meta property="og:title" content="Mohanad Soleman — Graphic Designer & Junior Web Developer" />
+    <meta property="og:description" content="Brand identities, visuals, and the websites that carry them." />
+    <meta property="og:image" content="https://mohanadsoleman.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Set theme + direction before first paint to avoid a flash -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          document.documentElement.dataset.theme = t;
+          var l = localStorage.getItem('lang') || 'en';
+          document.documentElement.lang = l;
+          document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- JSON-LD Person (keep sameAs in sync with src/data/content.ts links) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Mohanad Soleman",
+        "jobTitle": "Graphic Designer & Junior Web Developer",
+        "url": "https://mohanadsoleman.com",
+        "address": { "@type": "PostalAddress", "addressLocality": "Giza", "addressCountry": "EG" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Osmania University" },
+        "sameAs": ["https://www.linkedin.com/in/mohanad-x"]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

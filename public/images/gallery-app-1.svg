@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <rect width="1600" height="1000" fill="#14120f"/>
+  <circle cx="1152" cy="380" r="300" fill="#ff6b4a"/>
+  <rect x="128" y="580" width="576" height="260" rx="40" fill="#f4f1ea" opacity=".9"/>
+  <path d="M800 900q160 -350 352 -100t320 -50" stroke="#f4f1ea" stroke-width="20" fill="none" stroke-linecap="round"/>
+  <text x="128" y="160" font-family="sans-serif" font-size="45" font-weight="700" fill="#f4f1ea">App screen</text>
+  <text x="128" y="220" font-family="sans-serif" font-size="30" fill="#f4f1ea" opacity=".7">placeholder · replace me</text>
+</svg>
